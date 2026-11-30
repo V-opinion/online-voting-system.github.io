@@ -1,5 +1,293 @@
-<?php
-include("result_year.html");
+<!-- FRC Multi-Religious Election Playbook Section -->
+<section id="frc-election-playbook" class="mres-playbook-section">
+  <style>
+    .mres-playbook-section {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      background-color: #f8fafc;
+      padding: 4rem 1.5rem;
+      line-height: 1.6;
+    }
 
-?>
+    .mres-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .mres-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 3rem auto;
+    }
+
+    .mres-badge {
+      display: inline-block;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      margin-bottom: 1rem;
+    }
+
+    .mres-header h2 {
+      font-size: 2rem;
+      color: #0f172a;
+      margin: 0 0 1rem 0;
+      line-height: 1.25;
+    }
+
+    .mres-header p {
+      font-size: 1.1rem;
+      color: #475569;
+      margin: 0;
+    }
+
+    .mres-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .mres-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .mres-card h3 {
+      font-size: 1.2rem;
+      color: #0f172a;
+      margin: 0 0 1rem 0;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid #0284c7;
+    }
+
+    .mres-card ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: #334155;
+    }
+
+    .mres-card li {
+      margin-bottom: 0.65rem;
+    }
+
+    .mres-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .mres-workflow-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #0284c7;
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .mres-workflow-box h3 {
+      margin: 0 0 1.25rem 0;
+      font-size: 1.35rem;
+      color: #0f172a;
+    }
+
+    .mres-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .mres-step {
+      background: #f1f5f9;
+      padding: 1.25rem;
+      border-radius: 8px;
+    }
+
+    .mres-step-num {
+      display: inline-block;
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 50%;
+      margin-bottom: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .mres-step h4 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .mres-step p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #475569;
+    }
+
+    .mres-cta-banner {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .mres-cta-banner h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.4rem;
+    }
+
+    .mres-cta-banner p {
+      margin: 0 0 1.5rem 0;
+      color: #cbd5e1;
+    }
+
+    .mres-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .mres-btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .mres-btn:hover {
+      opacity: 0.9;
+    }
+
+    .mres-btn-primary {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .mres-btn-secondary {
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+
+    .mres-btn-outline {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid #94a3b8;
+    }
+  </style>
+
+  <div class="mres-container">
+    <!-- Section Header -->
+    <div class="mres-header">
+      <span class="mres-badge">Governance Framework</span>
+      <h2>FRC Multi-Religious Election Playbook: Neutrality &amp; Equal Representation</h2>
+      <p>
+        A standardized democratic framework allocating <strong>4 individual leader seats per participating faith tradition</strong>, powered by the
+        <a href="https://online-voting-system.multireligionvalsystem.eu.org/" target="_blank" rel="noopener noreferrer" style="color: #0284c7; font-weight: 600;">MRES Online Voting System</a>.
+      </p>
+    </div>
+
+    <!-- 4 Core Pillars Grid -->
+    <div class="mres-grid">
+      <!-- Pillar 1 -->
+      <div class="mres-card">
+        <h3>1. Parity Governance (4 Seats Per Faith)</h3>
+        <ul>
+          <li><strong>Equal Seat Allocation:</strong> Every recognized faith tradition elects exactly <strong>4 individual leaders</strong>, ensuring strict parity regardless of congregation size.</li>
+          <li><strong>Election Commission:</strong> Overseen by one non-candidate representative from each participating tradition.</li>
+          <li><strong>Secular &amp; Partisan Firewall:</strong> External political parties and partisan groups are prohibited from endorsing, funding, or fielding candidates.</li>
+          <li><strong>Conflict Recusal:</strong> Administrators applying as candidates must step down from election oversight before approval.</li>
+        </ul>
+      </div>
+
+      <!-- Pillar 2 -->
+      <div class="mres-card">
+        <h3>2. Candidate Application &amp; Vetting</h3>
+        <ul>
+          <li><strong>Digital Intake:</strong> Prospective leaders apply directly through the <a href="https://eu.org" target="_blank" rel="noopener noreferrer" style="color: #0284c7;">MRES Candidate Enrollment Form</a>.</li>
+          <li><strong>Objective Verification:</strong> Applications are reviewed strictly against membership and good-standing criteria—never theological or political views.</li>
+          <li><strong>Slate Selection:</strong> If more than 4 candidates qualify within a tradition, the top 4 vote-getters in that category are elected.</li>
+        </ul>
+      </div>
+
+      <!-- Pillar 3 -->
+      <div class="mres-card">
+        <h3>3. Neutral Candidate Forums</h3>
+        <ul>
+          <li><strong>Equal Platform Rules:</strong> All approved candidates receive identical invitations, speaking times, and question prompts.</li>
+          <li><strong>Neutral &amp; Rotating Venues:</strong> Forums take place online or in civic spaces; if houses of worship are used, venues rotate equally across faiths.</li>
+          <li><strong>Civic Focus:</strong> Moderators keep discussions focused on interfaith cooperation and council governance rather than doctrinal debates.</li>
+        </ul>
+      </div>
+
+      <!-- Pillar 4 -->
+      <div class="mres-card">
+        <h3>4. Standardized Voter Guides</h3>
+        <ul>
+          <li><strong>Uniform Profiles:</strong> Candidate bios on the <a href="https://online-voting-system.multireligionvalsystem.eu.org/" target="_blank" rel="noopener noreferrer" style="color: #0284c7;">MRES Platform</a> use identical word limits, photo sizing, and randomized ordering.</li>
+          <li><strong>Verbatim Answers:</strong> Responses to standardized civic questions are published unedited without endorsements or rankings.</li>
+          <li><strong>Multi-Lingual Access:</strong> Guides and instructions are translated into the primary languages of all FRC communities.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4-Step Digital Voting Protocol -->
+    <div class="mres-workflow-box">
+      <h3>5. Digital Voting &amp; Verification Protocol</h3>
+      <ol class="mres-steps">
+        <li class="mres-step">
+          <span class="mres-step-num">1</span>
+          <h4>Register Securely</h4>
+          <p>Voters register on the MRES portal ahead of the election and select their designated faith community roll.</p>
+        </li>
+        <li class="mres-step">
+          <span class="mres-step-num">2</span>
+          <h4>Verify Identity</h4>
+          <p>Each participant completes identity verification to guarantee one-person, one-vote integrity.</p>
+        </li>
+        <li class="mres-step">
+          <span class="mres-step-num">3</span>
+          <h4>Cast Your Ballot</h4>
+          <p>During the multi-day voting window, verified members select up to <strong>4 individual leaders</strong> for their tradition.</p>
+        </li>
+        <li class="mres-step">
+          <span class="mres-step-num">4</span>
+          <h4>Transparent Results</h4>
+          <p>Once polls close, tabulated results are published openly on the <a href="https://eu.org" target="_blank" rel="noopener noreferrer" style="color: #0284c7;">MRES Results Page</a> confirming each tradition's 4 leaders.</p>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Call to Action Banner -->
+    <div class="mres-cta-banner">
+      <h3>Participate in the FRC Multi-Religious Election</h3>
+      <p>Apply to serve as one of your faith tradition's 4 elected leaders, cast your ballot, or view live election results.</p>
+      <div class="mres-btn-group">
+        <a href="https://online-voting-system.multireligionvalsystem.eu.org/" target="_blank" rel="noopener noreferrer" class="mres-btn mres-btn-primary">Go to Online Voting System</a>
+        <a href="https://eu.org" target="_blank" rel="noopener noreferrer" class="mres-btn mres-btn-secondary">Become a Candidate</a>
+        <a href="https://eu.org" target="_blank" rel="noopener noreferrer" class="mres-btn mres-btn-outline">View Election Results</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 
