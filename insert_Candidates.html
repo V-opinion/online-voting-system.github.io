@@ -125,6 +125,301 @@ Each religious community shall have a democratically elected election committee 
         </div>
     </div>
 </section>
+		<!-- MRES Dynamic Candidate Enrollment Form with Denomination Sub-Form -->
+<section id="mres-candidate-enroll-section" class="mres-enroll-wrapper">
+    <style>
+        .mres-enroll-wrapper {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            padding: 3rem 1.5rem;
+            line-height: 1.6;
+        }
+
+        .mres-enroll-card {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 5px solid hsl(243, 80%, 62%);
+            border-radius: 10px;
+            padding: 2.25rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .mres-enroll-header {
+            margin-bottom: 1.75rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1.25rem;
+        }
+
+        .mres-enroll-header h2 {
+            margin: 0 0 0.5rem 0;
+            color: #0f172a;
+            font-size: 1.75rem;
+        }
+
+        .mres-enroll-header p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .mres-form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .mres-form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: #0f172a;
+            font-size: 0.95rem;
+        }
+
+        .mres-form-control {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            font-size: 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #1e293b;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .mres-form-control:focus {
+            outline: none;
+            border-color: hsl(243, 80%, 62%);
+            box-shadow: 0 0 0 3px hsla(243, 80%, 62%, 0.15);
+        }
+
+        .mres-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        /* Dynamic Sub-form Box */
+        .mres-subform-box {
+            display: none;
+            background-color: #f1f5f9;
+            border-left: 4px solid hsl(243, 80%, 62%);
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+            animation: mresFadeIn 0.25s ease-in-out;
+        }
+
+        .mres-subform-box.active {
+            display: block;
+        }
+
+        .mres-subform-title {
+            font-weight: 700;
+            color: hsl(243, 80%, 52%);
+            margin: 0 0 0.75rem 0;
+            font-size: 1rem;
+        }
+
+        .mres-custom-branch {
+            display: none;
+            margin-top: 0.85rem;
+        }
+
+        .mres-custom-branch.active {
+            display: block;
+        }
+
+        .mres-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.75rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .mres-submit-btn {
+            background-color: hsl(243, 80%, 62%);
+            color: #ffffff;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .mres-submit-btn:hover {
+            transform: scale(1.02);
+            opacity: 0.95;
+        }
+
+        .mres-direct-link {
+            font-size: 0.9rem;
+            color: hsl(243, 80%, 55%);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .mres-direct-link:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes mresFadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <div class="mres-enroll-card">
+        <div class="mres-enroll-header">
+            <h2>Candidate Enroll — Faith &amp; Denomination Registration</h2>
+            <p>
+                Each religious community shall have a democratically elected election committee to nominate religious leaders (<strong>4 seats per faith tradition</strong>) for The Faith Representatives Chamber (FRC).
+            </p>
+        </div>
+
+        <!-- Form submits directly to your insert_Candidates.html endpoint -->
+        <form id="mresCandidateForm" action="https://online-voting-system.multireligionvalsystem.eu.org/insert_Candidates.html" method="POST">
+
+            <div class="mres-form-group">
+                <label for="cand_name">Full Name :</label>
+                <input type="text" id="cand_name" name="name" class="mres-form-control" placeholder="Enter candidate's full name" required />
+            </div>
+
+            <div class="mres-row">
+                <div class="mres-form-group">
+                    <label for="cand_email">Email :</label>
+                    <input type="email" id="cand_email" name="email" class="mres-form-control" placeholder="name@example.com" required />
+                </div>
+
+                <div class="mres-form-group">
+                    <label for="cand_mobile">Mobile Number :</label>
+                    <input type="tel" id="cand_mobile" name="mobile" class="mres-form-control" placeholder="+46 70 000 00 00" required />
+                </div>
+            </div>
+
+            <!-- Primary Faith Selection -->
+            <div class="mres-form-group">
+                <label for="cand_faith">Faith / Trossamfund :</label>
+                <select id="cand_faith" name="faith" class="mres-form-control" required>
+                    <option value="" disabled selected>-- Select your Faith / Välj trossamfund --</option>
+                    <option value="Kristendom">Kristendom (Christianity)</option>
+                    <option value="Judendom">Judendom (Judaism)</option>
+                    <option value="Islam">Islam</option>
+                    <option value="Buddhism">Buddhism</option>
+                    <option value="Hinduism">Hinduism</option>
+                    <option value="Övriga trossamfund">Övriga trossamfund (Other Faith Communities)</option>
+                    <option value="Sekulära">Sekulära (Secular / Humanist)</option>
+                </select>
+            </div>
+
+            <!-- Dynamic Denomination / Branch Sub-Form (Appears when Faith is chosen) -->
+            <div id="denominationSubform" class="mres-subform-box" aria-live="polite">
+                <p class="mres-subform-title" id="subformHeading">Select Religious Denomination / Branch</p>
+
+                <div class="mres-form-group" style="margin-bottom: 0.75rem;">
+                    <label for="cand_denomination" id="denominationLabel">Denomination / Inriktning :</label>
+                    <select id="cand_denomination" name="denomination" class="mres-form-control">
+                        <!-- Populated dynamically via JavaScript -->
+                    </select>
+                </div>
+
+                <!-- Optional text input if candidate selects "Other / Specify" -->
+                <div id="customBranchWrapper" class="mres-custom-branch">
+                    <label for="cand_custom_branch">Specify Your Denomination / Congregation Name :</label>
+                    <input type="text" id="cand_custom_branch" name="custom_denomination" class="mres-form-control" placeholder="Enter specific denomination, congregation, or community" />
+                </div>
+            </div>
+
+            <!-- Roll No. & Enrollment ID -->
+            <div class="mres-row">
+                <div class="mres-form-group">
+                    <label for="cand_roll">Roll No. :</label>
+                    <input type="text" id="cand_roll" name="roll_no" class="mres-form-control" placeholder="Enter Roll No." required />
+                </div>
+
+                <div class="mres-form-group">
+                    <label for="cand_enrollment">Enrollment ID :</label>
+                    <input type="text" id="cand_enrollment" name="enrollment_id" class="mres-form-control" placeholder="Enter Enrollment ID" required />
+                </div>
+            </div>
+
+            <div class="mres-actions">
+                <button type="submit" class="mres-submit-btn">Submit Candidate Application</button>
+                <a href="https://online-voting-system.multireligionvalsystem.eu.org/insert_Candidates.html" target="_blank" rel="noopener noreferrer" class="mres-direct-link">
+                    Open Official Candidate Portal &rarr;
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        (function () {
+            const faithSelect = document.getElementById("cand_faith");
+            const subformBox = document.getElementById("denominationSubform");
+            const subformHeading = document.getElementById("subformHeading");
+            const denomSelect = document.getElementById("cand_denomination");
+            const customWrapper = document.getElementById("customBranchWrapper");
+            const customInput = document.getElementById("cand_custom_branch");
+
+            const branchesByFaith = {
+                "Kristendom": [
+                    "Protestant / Lutheran (Svenska kyrkan / Frikyrkor)",
+                    "Catholic (Katolska kyrkan)",
+                    "Eastern Orthodox (Ortodoxa kyrkor)",
+                    "Oriental Orthodox (Syrisk-ortodoxa / Koptiska)",
+                    "Pentecostal / Evangelical (Pingströrelsen / Equmeniakyrkan)",
+                    "Anglican / Episcopal",
+                    "Other Christian Denomination (Annan kristen inriktning)"
+                ],
+                "Judendom": [
+                    "Orthodox Judaism (Ortodox judendom)",
+                    "Conservative / Masorti Judaism (Konservativ judendom)",
+                    "Reform / Progressive Judaism (Reformjudendom)",
+                    "Reconstructionist Judaism",
+                    "Other Jewish Community (Annan judisk församling)"
+                ],
+                "Islam": [
+                    "Sunni Islam",
+                    "Shia Islam",
+                    "Ahmadiyya",
+                    "Sufi / Non-denominational Muslim",
+                    "Other Islamic Community (Annan islamisk inriktning)"
+                ],
+                "Buddhism": [
+                    "Theravada",
+                    "Mahayana",
+                    "Vajrayana / Tibetan Buddhism",
+                    "Zen Buddhism",
+                    "Other Buddhist Tradition (Annan buddhistisk inriktning)"
+                ],
+                "Hinduism": [
+                    "Vaishnavism",
+                    "Shaivism",
+                    "Shaktism",
+                    "Smartism",
+                    "Other Hindu Tradition (Annan hinduisk inriktning)"
+                ],
+                "Övriga trossamfund": [
+                    "Sikhism",
+                    "Bahá'í Faith",
+                    "Jainism",
+                    "Mandaeism (Mandeism)",
+                    "Zoroastrianism",
+                    "Alevism",
+                    "Indigenous / Traditional Spirituality",
+                    "Other Registered Faith Community (Annat trossamfund)"
+                ],
+                "Sekulära": [
+                    "Secular Humanism (Humanisterna)",
+                    "Non-religious / Agnostic / Atheist Representative",
+
 <div class="container-fluid">
     <div class="row">
       <div class="col-md-6">
